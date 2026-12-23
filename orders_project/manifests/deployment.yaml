@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: order-pp
+  name: order-pp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-pp
+  template:
+    metadata:
+      labels:
+        app: order-pp
+    spec:
+      containers:
+      - image: raphaeldiasc/order-api:1.0.0
+        name: order-api
+        env:
+        - name: DB_HOST
+          value: "database-svc"
+        - name: DB_PASSWORD
+          value: "test"
+        - name: DB_USER
+          value: "root"

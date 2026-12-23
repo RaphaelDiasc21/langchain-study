@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: minimal-ingress
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: "kubeforge-rdc.ddnsgeek.com"
+    http:
+      paths:
+      - path: /pp
+        pathType: Prefix
+        backend:
+          service:
+            name: order-api-svc
+            port:
+              number: 5000
